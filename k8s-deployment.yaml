@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: shivamtech-deployment
+
+spec:
+
+  replicas: 3
+
+  selector:
+
+    matchLabels:
+
+      app: shivamtech
+
+  template:
+
+    metadata:
+
+      labels:
+
+        app: shivamtech
+
+    spec:
+
+      containers:
+
+      - name: shivamtech
+
+        image: YOUR_DOCKERHUB_USERNAME/shivamtech:latest
+
+        imagePullPolicy: Always
+
+        ports:
+
+        - containerPort: 80
